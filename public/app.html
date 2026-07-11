@@ -118,22 +118,22 @@
 
         <!-- Analytics Grid -->
         <section class="analytics-grid">
-          <div class="stat-card cyan">
+          <div class="stat-card cyan" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
             <div class="stat-label">TOTAL PROTECTED VOLUME</div>
             <div class="stat-value text-cyan" id="stat-volume">$14,821.50 <span class="unit">USDC</span></div>
             <div class="stat-trend">+18.4% 24h routing</div>
           </div>
-          <div class="stat-card rose">
+          <div class="stat-card rose" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
             <div class="stat-label">MALICIOUS PAYLOADS BLOCKED</div>
             <div class="stat-value text-rose" id="stat-blocked">25</div>
             <div class="stat-trend text-rose">100% interception rate</div>
           </div>
-          <div class="stat-card emerald">
+          <div class="stat-card emerald" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
             <div class="stat-label">CAPITAL SAVED FROM DRAINS</div>
             <div class="stat-value text-emerald" id="stat-saved">$3,412.00 <span class="unit">USDC</span></div>
             <div class="stat-trend text-emerald">0% escrow loss</div>
           </div>
-          <div class="stat-card amber">
+          <div class="stat-card amber" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
             <div class="stat-label">ECOSYSTEM TRUST INDEX</div>
             <div class="stat-value text-amber" id="stat-trust">94.8%</div>
             <div class="stat-trend">Oracle Consensus Nominal</div>
@@ -332,7 +332,7 @@
 
           <div class="analytics-grid" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
             <!-- Plan 1: Starter -->
-            <div class="panel doc-card" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--border-color);">
+            <div class="panel doc-card" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--border-color);">
               <div>
                 <div class="flex-between" style="margin-bottom: 12px;">
                   <span class="badge" style="background: rgba(100, 116, 139, 0.2); color: var(--text-main);">DEVELOPER TIER</span>
@@ -352,7 +352,7 @@
             </div>
 
             <!-- Plan 2: Enterprise (ACTIVE) -->
-            <div class="panel doc-card" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--primary); background: linear-gradient(180deg, rgba(108, 99, 255, 0.12) 0%, var(--bg-panel) 100%); box-shadow: 0 0 30px rgba(108, 99, 255, 0.2);">
+            <div class="panel doc-card" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--primary); background: linear-gradient(180deg, rgba(108, 99, 255, 0.12) 0%, var(--bg-panel) 100%); box-shadow: 0 0 30px rgba(108, 99, 255, 0.2);">
               <div style="position: absolute; top: -12px; right: 24px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 800; padding: 4px 12px; border-radius: 20px; letter-spacing: 1px;">MOST POPULAR ⭐</div>
               <div>
                 <div class="flex-between" style="margin-bottom: 12px;">
@@ -374,7 +374,7 @@
             </div>
 
             <!-- Plan 3: Institutional -->
-            <div class="panel doc-card" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--border-color);">
+            <div class="panel doc-card" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400" style="display: flex; flex-direction: column; justify-content: space-between; position: relative; border-color: var(--border-color);">
               <div>
                 <div class="flex-between" style="margin-bottom: 12px;">
                   <span class="badge" style="background: rgba(0, 210, 255, 0.15); color: var(--cyan);">INSTITUTIONAL VAULT</span>
@@ -962,5 +962,7 @@
   </script>
 
   <script src="dashboard.js"></script>
+  <!-- Phase 1: 4D Interactive Security Flashcards (Vanilla Tilt) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 </body>
 </html>

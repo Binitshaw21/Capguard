@@ -87,8 +87,8 @@
             </div>
 
             <!-- Interactive Live Interception Sandbox right on Landing Page -->
-            <div id="demo-sandbox" style="max-width: 760px; margin: 0 auto 50px; background: rgba(9, 13, 20, 0.92); border: 1px solid rgba(255, 184, 0, 0.35); border-radius: 16px; padding: 24px; text-align: left; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 184, 0, 0.08);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div id="demo-sandbox" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400" style="max-width: 760px; margin: 0 auto 50px; background: rgba(9, 13, 20, 0.92); border: 1px solid rgba(255, 184, 0, 0.35); border-radius: 16px; padding: 24px; text-align: left; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 184, 0, 0.08); transform-style: preserve-3d;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; transform: translateZ(25px);">
                     <div>
                         <div style="font-size: 11px; font-family: var(--font-mono); color: #FFB800; font-weight: 700; letter-spacing: 1.5px;">LIVE INTERCEPTION PREVIEW • A2A PROXY ENGINE</div>
                         <div style="font-size: 16px; font-weight: 800; color: #FFF;">Test Interactive Zero-Trust Firewall Scenarios</div>
@@ -107,7 +107,7 @@
                 </div>
 
                 <!-- Interactive Terminal Screen -->
-                <div id="landing-terminal-screen" style="background: #04060A; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6;">
+                <div id="landing-terminal-screen" style="background: #04060A; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 16px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; transform: translateZ(20px);">
                     <div style="color: #94A3B8;">[CAPGUARD-PROXY v2.4.0] Ready. Click any scenario above to simulate real-time packet inspection...</div>
                     <div style="color: #10B981; margin-top: 6px;">✔ Base mainnet RPC verified • Reputation Oracle synchronized (Latency: 14ms)</div>
                 </div>
@@ -135,7 +135,7 @@
 
             <div class="bento-grid">
                 <!-- Card 1: A2A Reputation Oracle (spans 2 columns) -->
-                <div class="bento-card reveal reveal-delay-1">
+                <div class="bento-card reveal reveal-delay-1" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
                     <div class="bento-icon">🔍</div>
                     <h3 class="bento-title">A2A Reputation Oracle</h3>
                     <p class="bento-desc">Queries external reputation services and on-chain history before authorizing any agent payment. Cross-references agent identity, transaction history, and community trust scores in real-time.</p>
@@ -143,7 +143,7 @@
                 </div>
 
                 <!-- Card 2: AI Safety Firewall -->
-                <div class="bento-card reveal reveal-delay-2">
+                <div class="bento-card reveal reveal-delay-2" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
                     <div class="bento-icon">🧠</div>
                     <h3 class="bento-title">AI Safety Firewall</h3>
                     <p class="bento-desc">LLM-powered prompt injection detection catches social engineering, jailbreaks, and manipulation attempts targeting your agent.</p>
@@ -151,7 +151,7 @@
                 </div>
 
                 <!-- Card 3: USDC Escrow Protection -->
-                <div class="bento-card reveal reveal-delay-3">
+                <div class="bento-card reveal reveal-delay-3" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
                     <div class="bento-icon">🔒</div>
                     <h3 class="bento-title">USDC Escrow Protection</h3>
                     <p class="bento-desc">Hardcoded spending ceilings and escrow-based settlement ensures capital is never over-committed or drained.</p>
@@ -159,7 +159,7 @@
                 </div>
 
                 <!-- Card 4: Sybil Attack Defense (spans 2 columns) -->
-                <div class="bento-card reveal reveal-delay-4">
+                <div class="bento-card reveal reveal-delay-4" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
                     <div class="bento-icon">🛡️</div>
                     <h3 class="bento-title">Sybil Attack Defense</h3>
                     <p class="bento-desc">Multi-layered blacklist matching combined with oracle-driven reputation scoring prevents coordinated Sybil attacks. Detects sockpuppet agents, ring topologies, and identity farming before they reach your settlement layer.</p>
@@ -167,7 +167,7 @@
                 </div>
 
                 <!-- Card 5: BaseScan Transparency -->
-                <div class="bento-card reveal reveal-delay-5">
+                <div class="bento-card reveal reveal-delay-5" data-tilt data-tilt-glare data-tilt-max-glare="0.25" data-tilt-scale="1.02" data-tilt-speed="400">
                     <div class="bento-icon">🔗</div>
                     <h3 class="bento-title">BaseScan Transparency</h3>
                     <p class="bento-desc">Every transaction hash is on-chain verifiable via BaseScan. Full audit trail for compliance and accountability.</p>
@@ -431,5 +431,7 @@
         }
     </script>
 
+    <!-- Phase 1: 4D Interactive Security Flashcards (Vanilla Tilt) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 </body>
 </html>

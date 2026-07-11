@@ -44,6 +44,33 @@ body {
     overflow-x: hidden;
 }
 
+/* Phase 2: Cinematic Obsidian Grain Overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Phase 1: 4D Interactive Security Flashcards */
+.panel, .stat-card, .p-node, .billing-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.panel > *, .stat-card > *, .p-node > *, .billing-card > * {
+    transform: translateZ(20px);
+}
+
+/* Phase 3: Border Beam Shimmer Shader */
+@keyframes spinBeam {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-main); }
 ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
