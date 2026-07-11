@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapGuard — Secure Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-deep: #04060A;
+      --cyan: #FFB800;
+      --violet: #F59E0B;
+      --cyan-dim: rgba(255,184,0,0.15);
+      --purple: #10B981;
+      --card-bg: rgba(14,20,32,0.85);
+      --card-border: rgba(255,184,0,0.22);
+      --input-bg: rgba(8,12,20,0.92);
+      --input-border: rgba(255,184,0,0.15);
+      --text-primary: #F8FAFC;
+      --text-secondary: rgba(255,255,255,0.55);
+      --text-muted: rgba(255,255,255,0.35);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
+
+    /* ===== SELECTION ===== */
+    ::selection {
+      background: rgba(108,99,255,0.25);
+    }
+
+    ::-moz-selection {
+      background: rgba(108,99,255,0.25);
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #6C63FF;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7b73ff;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #050810 0%, #0a0f1e 40%, #0d0520 100%);
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      animation: orbFloat 18s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .orb--cyan {
+      width: 504px; height: 504px;
+      background: radial-gradient(circle, #6C63FF 0%, transparent 70%);
+      top: -10%; left: -8%;
+      animation-duration: 20s;
+    }
+
+    .orb--purple {
+      width: 456px; height: 456px;
+      background: radial-gradient(circle, var(--purple) 0%, transparent 70%);
+      bottom: -12%; right: -6%;
+      animation-duration: 24s;
+      animation-delay: -6s;
+    }
+
+    .orb--accent {
+      width: 312px; height: 312px;
+      background: radial-gradient(circle, #00D2FF 0%, transparent 70%);
+      top: 50%; left: 60%;
+      opacity: 0.4;
+      animation-duration: 16s;
+      animation-delay: -3s;
+    }
+
+    @keyframes orbFloat {
+      0%   { transform: translate(0, 0) scale(1); }
+      33%  { transform: translate(40px, -30px) scale(1.08); }
+      66%  { transform: translate(-20px, 25px) scale(0.95); }
+      100% { transform: translate(15px, -15px) scale(1.03); }
+    }
+
+    /* Subtle grid overlay */
+    .bg-canvas::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ===== LAYOUT ===== */
+    .page-wrapper {
+      position: relative; z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    /* ===== LOGIN CARD ===== */
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 44px 36px 36px;
+      position: relative;
+      overflow: hidden;
+      animation: cardEnter 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    }
+
+    .login-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #6C63FF, #00D2FF, transparent);
+    }
+
+    .login-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 80px;
+      background: radial-gradient(ellipse at center top, rgba(108,99,255,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(32px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ===== LOGO / SHIELD ===== */
+    .shield-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px; height: 68px;
+      margin: 0 auto 20px;
+      font-size: 36px;
+      border-radius: 50%;
+      background: rgba(108,99,255,0.08);
+      border: 1px solid rgba(108,99,255,0.15);
+      box-shadow: 0 0 40px rgba(108,99,255,0.12), 0 0 80px rgba(108,99,255,0.05);
+      animation: shieldPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes shieldPulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(108,99,255,0.12), 0 0 80px rgba(108,99,255,0.05); }
+      50%      { box-shadow: 0 0 50px rgba(108,99,255,0.2), 0 0 100px rgba(108,99,255,0.08); }
+    }
+
+    /* ===== TITLE ===== */
+    .card-title {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 28px;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #6C63FF, #00D2FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    /* ===== FORM INPUTS ===== */
+    .form-group {
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      color: var(--text-primary);
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .form-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .form-input:hover {
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .form-input:focus {
+      border-color: #6C63FF;
+      box-shadow:
+        inset 0 2px 6px rgba(0,0,0,0.25),
+        0 0 0 3px rgba(108,99,255,0.12),
+        0 0 20px rgba(108,99,255,0.08);
+      background: rgba(8,12,22,0.95);
+    }
+
+    /* Password toggle */
+    .pw-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px;
+      transition: color var(--transition);
+      user-select: none;
+    }
+
+    .pw-toggle:hover { color: #6C63FF; }
+
+    .form-input[type="password"] ~ .pw-toggle .eye-open,
+    .form-input[type="text"] ~ .pw-toggle .eye-closed { display: none; }
+
+    .form-input[type="password"] ~ .pw-toggle .eye-closed,
+    .form-input[type="text"] ~ .pw-toggle .eye-open { display: inline; }
+
+    /* ===== CUSTOM CHECKBOX ===== */
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .custom-checkbox {
+      position: relative;
+      width: 18px; height: 18px;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox input {
+      position: absolute; opacity: 0;
+      width: 100%; height: 100%;
+      cursor: pointer; z-index: 2; margin: 0;
+    }
+
+    .custom-checkbox .checkmark {
+      position: absolute; inset: 0;
+      background: var(--input-bg);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 5px;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-checkbox .checkmark::after {
+      content: '';
+      width: 5px; height: 9px;
+      border: solid #6C63FF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) scale(0);
+      transition: transform 0.2s ease;
+      margin-top: -2px;
+    }
+
+    .custom-checkbox input:checked ~ .checkmark {
+      background: rgba(108,99,255,0.12);
+      border-color: #6C63FF;
+      box-shadow: 0 0 12px rgba(108,99,255,0.1);
+    }
+
+    .custom-checkbox input:checked ~ .checkmark::after {
+      transform: rotate(45deg) scale(1);
+    }
+
+    .remember-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* ===== SIGN IN BUTTON ===== */
+    .btn-signin {
+      width: 100%;
+      padding: 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #04060A;
+      background: linear-gradient(135deg, #FFB800 0%, #F59E0B 50%, #10B981 100%);
+      background-size: 200% 200%;
+      animation: shimmerBtn 3s ease infinite;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition);
+      box-shadow: 0 4px 24px rgba(245, 158, 11, 0.40);
+    }
+
+    .btn-signin:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 32px rgba(245, 158, 11, 0.65), 0 0 60px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-signin:active {
+      transform: translateY(0);
+    }
+
+    .btn-signin.loading {
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(255,184,0,0.4), rgba(16,185,129,0.4));
+      background-size: 200% 200%;
+      animation: shimmerBtn 3s ease infinite;
+      color: #FFF;
+    }
+
+    .btn-signin .btn-text { position: relative; z-index: 1; }
+
+    .btn-signin .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2px solid rgba(108,99,255,0.3);
+      border-top-color: #6C63FF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 10px;
+    }
+
+    .btn-signin.loading .spinner { display: inline-block; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmerBtn {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    }
+
+    .divider span {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ===== CONNECT WALLET ===== */
+    .btn-wallet {
+      width: 100%;
+      padding: 14px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--text-primary);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all var(--transition);
+    }
+
+    .btn-wallet:hover {
+      border-color: #A855F7;
+      background: rgba(168,85,247,0.06);
+      box-shadow: 0 0 24px rgba(168,85,247,0.08);
+      color: #fff;
+    }
+
+    .btn-wallet.loading {
+      pointer-events: none;
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-wallet .wallet-spinner {
+      display: none;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(168,85,247,0.3);
+      border-top-color: var(--purple);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .btn-wallet.loading .wallet-spinner { display: inline-block; }
+    .btn-wallet.loading .wallet-emoji { display: none; }
+
+    /* ===== FOOTER TEXT ===== */
+    .card-footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.8px;
+    }
+
+    .card-footer span {
+      color: #6C63FF;
+      opacity: 0.5;
+    }
+
+    /* ===== BACK LINK ===== */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--transition);
+      animation: cardEnter 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+    }
+
+    .back-link:hover {
+      color: #6C63FF;
+    }
+
+    .back-link svg {
+      width: 14px; height: 14px;
+      transition: transform var(--transition);
+    }
+
+    .back-link:hover svg {
+      transform: translateX(-3px);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 36px 24px 28px;
+        border-radius: 16px;
+      }
+
+      .card-title { font-size: 24px; letter-spacing: 4px; }
+
+      .orb--cyan  { width: 336px; height: 336px; }
+      .orb--purple { width: 288px; height: 288px; }
+      .orb--accent { width: 192px; height: 192px; }
+    }
+  </style>
+
+  <!-- Spline 3D Viewer Script -->
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.59/build/spline-viewer.js"></script>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-canvas">
+    <div class="orb orb--cyan"></div>
+    <div class="orb orb--purple"></div>
+    <div class="orb orb--accent"></div>
+  </div>
+
+  <!-- Page Content -->
+  <div class="page-wrapper">
+    <div class="login-card">
+      <!-- Shield Logo -->
+      <div class="shield-icon">🛡️</div>
+
+      <!-- Title -->
+      <h1 class="card-title">CAPGUARD</h1>
+      <p class="card-subtitle">Secure Command Center Access</p>
+
+      <!-- Login Form -->
+      <form id="loginForm" autocomplete="off">
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="operator@capguard.io"
+              required
+              autocomplete="email"
+            />
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="••••••••••••"
+              required
+              autocomplete="current-password"
+              style="padding-right: 48px;"
+            />
+            <button type="button" class="pw-toggle" aria-label="Toggle password visibility">
+              <span class="eye-open">👁</span>
+              <span class="eye-closed">👁‍🗨</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Device -->
+        <div class="remember-row">
+          <label class="custom-checkbox">
+            <input type="checkbox" id="remember" />
+            <span class="checkmark"></span>
+          </label>
+          <label class="remember-label" for="remember">Remember this device</label>
+        </div>
+
+        <!-- Sign In -->
+        <button type="submit" class="btn-signin" id="btnSignin">
+          <span class="spinner"></span>
+          <span class="btn-text">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Divider -->
+      <div class="divider"><span>OR</span></div>
+
+      <!-- Connect Wallet -->
+      <button type="button" class="btn-wallet" id="btnWallet">
+        <span class="wallet-spinner"></span>
+        <span class="wallet-emoji">🔗</span>
+        Connect Wallet
+      </button>
+
+      <!-- Footer -->
+      <div class="card-footer">
+        Protected by Zero-Trust Protocol <span>•</span> Base Network
+      </div>
+    </div>
+
+    <!-- Back Link -->
+    <a href="/" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Back to Landing Page
+    </a>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // === Password Toggle ===
+    const pwToggle = document.querySelector('.pw-toggle');
+    const pwInput = document.getElementById('password');
+
+    pwToggle.addEventListener('click', () => {
+      const isPassword = pwInput.type === 'password';
+      pwInput.type = isPassword ? 'text' : 'password';
+    });
+
+    // === Sign In (cosmetic) ===
+    const loginForm = document.getElementById('loginForm');
+    const btnSignin = document.getElementById('btnSignin');
+    const btnText = btnSignin.querySelector('.btn-text');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      btnSignin.classList.add('loading');
+      btnText.textContent = 'Authenticating...';
+
+      setTimeout(() => {
+        window.location.href = '/app.html';
+      }, 1500);
+    });
+
+    // === Connect Wallet (cosmetic) ===
+    const btnWallet = document.getElementById('btnWallet');
+
+    btnWallet.addEventListener('click', () => {
+      btnWallet.classList.add('loading');
+      btnWallet.childNodes.forEach(n => {
+        if (n.nodeType === 3 && n.textContent.trim()) {
+          n.textContent = ' Connecting...';
+        }
+      });
+
+      setTimeout(() => {
+        window.location.href = '/app.html';
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
