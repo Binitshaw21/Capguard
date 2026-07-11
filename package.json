@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "start": "tsx server.ts",
     "build": "tsc",
     "demo": "tsx test-runner.ts",
     "dashboard": "tsx server.ts",
@@ -25,9 +26,7 @@
     "express": "^5.2.1",
     "openai": "^6.46.0",
     "ts-node": "^10.9.2",
+    "tsx": "^4.23.0",
     "typescript": "^7.0.2"
-  },
-  "devDependencies": {
-    "tsx": "^4.23.0"
   }
 }

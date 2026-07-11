@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: capguard-proxy
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
