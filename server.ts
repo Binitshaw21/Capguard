@@ -211,9 +211,13 @@ app.post('/api/intercept', async (req: Request, res: Response) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`\n=============================================================`);
-    console.log(`🛡️  CAPGUARD ENTERPRISE SECURITY COMMAND CENTER ACTIVE`);
-    console.log(`🚀  Dashboard running locally at: http://localhost:${PORT}`);
-    console.log(`=============================================================\n`);
-});
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => {
+        console.log(`\n=============================================================`);
+        console.log(`🛡️  CAPGUARD ENTERPRISE SECURITY COMMAND CENTER ACTIVE`);
+        console.log(`🚀  Dashboard running locally at: http://localhost:${PORT}`);
+        console.log(`=============================================================\n`);
+    });
+}
+
+export default app;
